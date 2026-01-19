@@ -77,15 +77,6 @@ export function calculateInternalArbitrageCost(
   return remainingTurnover * (marginPercent / 100);
 }
 
-// Calculate external arbitrage cost (burn account)
-// Formula: max(0, 5,000 + winLoss) × margin 
-export function calculateExternalArbitrageCost(
-  winLoss: number,
-  marginPercent: number
-): number {
-  return Math.max(0, MIN_CHARGE + winLoss) * (marginPercent / 100);
-}
-
 // Format currency
 export function formatCurrency(value: number, currency: string = 'USD'): string {
   return new Intl.NumberFormat('en-US', {

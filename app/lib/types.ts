@@ -83,7 +83,7 @@ export interface BillingPeriodBetsResponse {
   bets: BetsResponseModel;
 }
 
-export type BillingPeriodSelector = 'CURRENT' | 'PREVIOUS';
+export type BillingPeriodSelector = 'CURRENT' | 'PREVIOUS' | 'CUSTOM';
 
 // Cache types
 export interface CachedData<T> {
@@ -94,8 +94,9 @@ export interface CachedData<T> {
 // App state types
 export interface AppSettings {
   apiKey: string;
-  arbitrageMargin: number; // percentage, default 5
+  arbitrageMargin: number; // percentage, default 2
+  apiGainedAccess?: string | null; // ISO 8601 timestamp or null
 }
 
 // Statuses that count towards turnover
-export const TURNOVER_STATUSES: BetStatus2[] = ['ACCEPTED', 'WON', 'LOST', 'REFUNDED'];
+export const TURNOVER_STATUSES: BetStatus2[] = ['ACCEPTED', 'WON', 'LOST', 'REFUNDED', 'HALF_LOST_HALF_PUSHED', 'HALF_WON_HALF_PUSHED'];

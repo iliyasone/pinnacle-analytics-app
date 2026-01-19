@@ -4,7 +4,6 @@ import { useState } from 'react';
 import {
   formatCurrency,
   calculateInternalArbitrageCost,
-  calculateExternalArbitrageCost,
   getRemainingTurnover,
 } from '../lib/calculations';
 
@@ -62,7 +61,6 @@ export function ArbitrageEstimates({
   }
 
   const internalCost = calculateInternalArbitrageCost(remainingTurnover, arbitrageMargin);
-  const externalCost = calculateExternalArbitrageCost(winLoss, arbitrageMargin);
 
   return (
     <div className="card">
@@ -96,7 +94,7 @@ export function ArbitrageEstimates({
       )}
 
       {/* Internal Arbitrage */}
-      <div className="mb-4 p-3 rounded-lg bg-[var(--background-tertiary)]">
+      <div className="p-3 rounded-lg bg-[var(--background-tertiary)]">
         <div className="flex items-center justify-between mb-2">
           <span className="text-sm font-medium">Internal Arbitrage</span>
           <span className="font-medium">{formatCurrency(internalCost)}</span>
@@ -112,24 +110,6 @@ export function ArbitrageEstimates({
             Remaining turnover: {formatCurrency(remainingTurnover)} × {arbitrageMargin}%
           </p>
         )}
-      </div>
-
-      {/* External Arbitrage */}
-      <div className="p-3 rounded-lg bg-[var(--background-tertiary)]">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-sm font-medium">External Arbitrage</span>
-          <span className="font-medium text-[var(--accent-warning)]">
-            {formatCurrency(externalCost)}
-          </span>
-        </div>
-        <p className="text-xs text-[var(--foreground-muted)] mb-2">
-          Use an external bookmaker for arbitrage. May be cheaper with large losses.
-        </p>
-        <p className="text-xs text-[var(--accent-danger)]">
-          We may pay this cost, but we will lose API access next month.
-        </p>
-        <p className="text-xs text-[var(--foreground-muted)] mt-2">
-          max($0, $5,000 + P&amp;L) × {arbitrageMargin}% = max($0, {formatCurrency(5000 + winLoss)}) × {arbitrageMargin}%                                                                                                                       </p>
       </div>
     </div>
   );

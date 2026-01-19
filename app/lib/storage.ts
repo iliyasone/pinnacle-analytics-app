@@ -3,6 +3,7 @@ import { AppSettings, CachedData, BillingPeriodBetsResponse } from './types';
 const STORAGE_KEYS = {
   API_KEY: 'pinnacle_api_key',
   ARBITRAGE_MARGIN: 'pinnacle_arbitrage_margin',
+  API_GAINED_ACCESS: 'pinnacle_api_gained_access',
   BILLING_PERIOD_BETS_CURRENT: 'pinnacle_billing_bets_current',
   BILLING_PERIOD_BETS_PREVIOUS: 'pinnacle_billing_bets_previous',
 } as const;
@@ -11,14 +12,15 @@ const ONE_HOUR_MS = 60 * 60 * 1000;
 
 export function getSettings(): AppSettings {
   if (typeof window === 'undefined') {
-    return { apiKey: '', arbitrageMargin: 5 };
+    return { apiKey: '', arbitrageMargin: 2, apiGainedAccess: null };
   }
 
   const apiKey = localStorage.getItem(STORAGE_KEYS.API_KEY) || '';
   const marginStr = localStorage.getItem(STORAGE_KEYS.ARBITRAGE_MARGIN);
-  const arbitrageMargin = marginStr ? parseFloat(marginStr) : 5;
+  const arbitrageMargin = marginStr ? parseFloat(marginStr) : 2;
+  const apiGainedAccess = localStorage.getItem(STORAGE_KEYS.API_GAINED_ACCESS) || null;
 
-  return { apiKey, arbitrageMargin };
+  return { apiKey, arbitrageMargin, apiGainedAccess };
 }
 
 export function saveApiKey(apiKey: string): void {
@@ -31,9 +33,19 @@ export function saveArbitrageMargin(margin: number): void {
   localStorage.setItem(STORAGE_KEYS.ARBITRAGE_MARGIN, margin.toString());
 }
 
+export function saveApiGainedAccess(timestamp: string | null): void {
+  if (typeof window === 'undefined') return;
+  if (timestamp === null) {
+    localStorage.removeItem(STORAGE_KEYS.API_GAINED_ACCESS);
+  } else {
+    localStorage.setItem(STORAGE_KEYS.API_GAINED_ACCESS, timestamp);
+  }
+}
+
 export function clearSettings(): void {
   if (typeof window === 'undefined') return;
   localStorage.removeItem(STORAGE_KEYS.API_KEY);
+  localStorage.removeItem(STORAGE_KEYS.API_GAINED_ACCESS);
 }
 
 export function getCachedBillingPeriodBets(
