@@ -7,3 +7,4 @@ export { BetsList } from './BetsList';
 export { SettingsPanel } from './SettingsPanel';
 export { Header } from './Header';
 export { PeriodSelector } from './PeriodSelector';
+export { Calendar } from './Calendar';

@@ -1,14 +1,17 @@
 'use client';
 
 import { useState } from 'react';
+import { Calendar } from './Calendar';
 
 interface SettingsPanelProps {
   isOpen: boolean;
   onClose: () => void;
   apiKey: string;
   arbitrageMargin: number;
+  apiGainedAccess: string | null;
   onApiKeyChange: (key: string) => void;
   onArbitrageMarginChange: (margin: number) => void;
+  onApiGainedAccessChange: (timestamp: string | null) => void;
   onLogout: () => void;
 }
 
@@ -17,12 +20,15 @@ export function SettingsPanel({
   onClose,
   apiKey,
   arbitrageMargin,
+  apiGainedAccess,
   onApiKeyChange,
   onArbitrageMarginChange,
+  onApiGainedAccessChange,
   onLogout,
 }: SettingsPanelProps) {
   const [newApiKey, setNewApiKey] = useState(apiKey);
   const [newMargin, setNewMargin] = useState(arbitrageMargin.toString());
+  const [newApiGainedAccess, setNewApiGainedAccess] = useState(apiGainedAccess || '');
   const [showApiKey, setShowApiKey] = useState(false);
 
   if (!isOpen) return null;
@@ -34,6 +40,9 @@ export function SettingsPanel({
     const marginValue = parseFloat(newMargin);
     if (!isNaN(marginValue) && marginValue > 0 && marginValue !== arbitrageMargin) {
       onArbitrageMarginChange(marginValue);
+    }
+    if (newApiGainedAccess !== (apiGainedAccess || '')) {
+      onApiGainedAccessChange(newApiGainedAccess.trim() || null);
     }
     onClose();
   };
@@ -93,6 +102,15 @@ export function SettingsPanel({
           </div>
         </div>
 
+        {/* API Gained Access */}
+        <div className="mb-6">
+          <label className="block text-sm font-medium mb-2">API Gained Access (Optional)</label>
+          <Calendar value={newApiGainedAccess} onChange={setNewApiGainedAccess} />
+          <p className="text-xs text-[var(--foreground-muted)] mt-1">
+            Date when API access was gained. Leave empty to use server's value.
+          </p>
+        </div>
+
         {/* Arbitrage Margin */}
         <div className="mb-6">
           <label className="block text-sm font-medium mb-2">
@@ -106,10 +124,10 @@ export function SettingsPanel({
             min="0.1"
             max="20"
             step="0.1"
-            placeholder="5"
+            placeholder="2"
           />
           <p className="text-xs text-[var(--foreground-muted)] mt-1">
-            Used to estimate arbitrage costs. Default: 5%
+            Used to estimate arbitrage costs. Default: 2%
           </p>
         </div>
 
